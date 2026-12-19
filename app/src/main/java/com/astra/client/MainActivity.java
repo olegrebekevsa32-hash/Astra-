@@ -3,6 +3,8 @@ package com.astra.client;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.provider.Settings;
+import android.net.Uri;
 import android.view.KeyEvent;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
@@ -12,6 +14,7 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
     private WebView webView;
     private boolean menuVisible = true;
+    private static final int OVERLAY_PERMISSION_REQUEST = 731;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,13 +39,16 @@ public class MainActivity extends Activity {
                         Toast.LENGTH_LONG).show();
                     return;
                 }
-                try {
-                    startActivity(launchIntent);
-                } catch (Exception e) {
+                if (!Settings.canDrawOverlays(MainActivity.this)) {
                     Toast.makeText(MainActivity.this,
-                        "Не удалось запустить Minecraft.",
+                        "Разреши ASTRA CLIENT отображаться поверх других приложений.",
                         Toast.LENGTH_LONG).show();
+                    Intent permission = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:" + getPackageName()));
+                    startActivityForResult(permission, OVERLAY_PERMISSION_REQUEST);
+                    return;
                 }
+                startAstraAndMinecraft(launchIntent);
             });
         }
     }
