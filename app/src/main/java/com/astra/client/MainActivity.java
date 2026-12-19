@@ -53,6 +53,29 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void startAstraAndMinecraft(Intent launchIntent) {
+        try {
+            startService(new Intent(this, OverlayService.class));
+            startActivity(launchIntent);
+            Toast.makeText(this, "ASTRA overlay запущен. Нажми плавающую кнопку A.", Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "Не удалось запустить ASTRA overlay.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == OVERLAY_PERMISSION_REQUEST) {
+            if (Settings.canDrawOverlays(this)) {
+                Intent game = getPackageManager().getLaunchIntentForPackage("com.mojang.minecraftpe");
+                if (game != null) startAstraAndMinecraft(game);
+            } else {
+                Toast.makeText(this, "Без этого разрешения меню не появится поверх Minecraft.", Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_J) {
