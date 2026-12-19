@@ -26,7 +26,6 @@ public class OverlayService extends Service {
 
     @Override public void onCreate() {
         super.onCreate();
-        startAsForeground();
         windowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -76,20 +75,6 @@ public class OverlayService extends Service {
         params.x = dp(12);
         params.y = dp(90);
         windowManager.addView(root, params);
-    }
-
-    private void startAsForeground() {
-        String channel = "astra_overlay";
-        if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel c = new NotificationChannel(channel, "ASTRA overlay", NotificationManager.IMPORTANCE_LOW);
-            ((NotificationManager)getSystemService(Context.NOTIFICATION_SERVICE)).createNotificationChannel(c);
-            Notification n = new Notification.Builder(this, channel)
-                .setContentTitle("ASTRA CLIENT")
-                .setContentText("Плавающее меню готово")
-                .setSmallIcon(android.R.drawable.ic_dialog_info)
-                .build();
-            startForeground(731, n);
-        }
     }
 
     private int dp(int value) { return (int)(value * getResources().getDisplayMetrics().density + 0.5f); }
