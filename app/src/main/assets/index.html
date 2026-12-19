@@ -5,58 +5,81 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>ASTRA CLIENT</title>
 <style>
-:root{color-scheme:dark;--bg:#080a12;--panel:rgba(20,24,39,.78);--line:rgba(255,255,255,.1);--muted:#9299ad;--accent:#8a78ff;--cyan:#55d8f2}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#29204c 0%,#111426 42%,#080a12 78%);font:14px Inter,system-ui,sans-serif;color:#f7f7ff;display:grid;place-items:center;padding:18px;overflow:hidden}
-#scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;transition:background 1.2s;background:#080a12}
-#scene:before,#scene:after{content:"";position:absolute;inset:-30%;opacity:0;pointer-events:none}
-#scene.sunny{background:linear-gradient(150deg,#1d2942,#111426 60%,#080a12)}#scene.sunny:before{opacity:1;background:radial-gradient(circle at 78% 22%,#fff0b9 0 3.5%,#ffcf6c 4%,#ffb94b33 7%,transparent 18%);animation:sunpulse 5s ease-in-out infinite}
-#scene.sunset{background:linear-gradient(160deg,#37234f,#a64f6b 45%,#f08a5b 70%,#17172c)}#scene.sunset:before{opacity:.9;background:radial-gradient(circle at 78% 58%,#ffe3a8 0 4%,#ffb46c88 5%,transparent 22%)}
-#scene.rain{background:linear-gradient(150deg,#17283d,#111b31 60%,#090d1a)}#scene.rain:before{opacity:.65;background:repeating-linear-gradient(108deg,transparent 0 34px,#b5dcff88 35px,#b5dcff88 36px,transparent 37px 72px);animation:rainfall .55s linear infinite}
-#scene.snow{background:linear-gradient(150deg,#233a55,#17243a 55%,#0b1221)}#scene.snow:before{opacity:.85;background-image:radial-gradient(3px 3px at 10% 15%,#fff,transparent 70%),radial-gradient(2px 2px at 42% 38%,#e5f4ff,transparent 70%),radial-gradient(4px 4px at 76% 68%,#fff,transparent 70%);background-size:180px 170px;animation:snowfall 8s linear infinite}
-#scene.aurora{background:linear-gradient(160deg,#07172b,#102b3a 55%,#080d1b)}#scene.aurora:before{opacity:.8;filter:blur(24px);background:linear-gradient(110deg,transparent 15%,#46e7bf66 30%,#7765ff88 44%,#53c7f477 57%,transparent 76%);transform:skewY(-18deg);animation:aurora 8s ease-in-out infinite alternate}
-#scene.galaxy{background:radial-gradient(ellipse at 50% 45%,#56318a,#161331 48%,#050711 85%)}#scene.galaxy:before{opacity:.9;background-image:radial-gradient(2px 2px at 20% 20%,#fff,transparent),radial-gradient(2px 2px at 75% 32%,#fff,transparent),radial-gradient(1px 1px at 55% 70%,#fff,transparent);background-size:190px 160px;animation:twinkle 3s ease-in-out infinite alternate}
-#scene.night{background:linear-gradient(#101936,#080a12 70%)}#scene.night:before{opacity:.9;background-image:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(2px 2px at 62% 16%,#d9d4ff,transparent),radial-gradient(1px 1px at 83% 62%,#fff,transparent);background-size:230px 190px;animation:twinkle 3s ease-in-out infinite alternate}
-#scene.storm{background:linear-gradient(145deg,#101727,#25253d 55%,#080a12)}#scene.storm:before{opacity:.45;background:repeating-linear-gradient(110deg,transparent 0 40px,#a8b9d955 41px,#a8b9d955 42px,transparent 43px 85px);animation:rainfall .5s linear infinite}#scene.storm:after{opacity:0;background:#d8eaff;animation:lightning 7s infinite}
-#scene.sakura{background:linear-gradient(145deg,#352039,#4a304c 50%,#111426)}#scene.sakura:before{opacity:.8;background-image:radial-gradient(7px 5px at 15% 25%,#ffb8d8cc,transparent),radial-gradient(6px 5px at 65% 18%,#ffd0e6cc,transparent),radial-gradient(7px 5px at 82% 64%,#ffafd0cc,transparent);background-size:170px 150px;animation:petals 9s linear infinite}
-#scene.ocean{background:linear-gradient(165deg,#062d4a,#07516a 48%,#06152c)}#scene.ocean:before{opacity:.6;background:radial-gradient(ellipse at 50% 110%,#5de8ef55,transparent 45%),repeating-radial-gradient(ellipse at 50% 110%,transparent 0 22px,#70e8ff22 23px 24px,transparent 25px 44px);animation:waves 7s ease-in-out infinite}
-@keyframes sunpulse{50%{transform:scale(1.1);filter:brightness(1.2)}}@keyframes rainfall{from{transform:translate(-25px,-80px)}to{transform:translate(30px,90px)}}@keyframes snowfall{from{transform:translateY(-30px)}to{transform:translateY(70px)}}@keyframes aurora{from{transform:translateX(-8%) skewY(-18deg);filter:hue-rotate(0deg)}to{transform:translateX(8%) skewY(-8deg);filter:hue-rotate(55deg)}}@keyframes twinkle{to{opacity:.3}}@keyframes lightning{0%,92%,96%,100%{opacity:0}93%{opacity:.18}94%{opacity:0}95%{opacity:.32}}@keyframes petals{from{transform:translate(-30px,-50px) rotate(0)}to{transform:translate(35px,80px) rotate(35deg)}}@keyframes waves{50%{transform:translateY(-18px)}}
-#menu{position:relative;z-index:1}
-#menu{width:min(760px,100%);min-height:500px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(135deg,rgba(255,255,255,.09),transparent 35%),var(--panel);backdrop-filter:blur(28px);box-shadow:0 28px 90px #0009,0 0 45px #8a78ff22;overflow:hidden}
-#menu.hidden{display:none}.top{display:flex;align-items:center;justify-content:space-between;padding:21px 24px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#a58aff,#4bd5ef);display:grid;place-items:center;font-weight:900;color:#101323;box-shadow:0 0 28px #8a78ff66}.name{font-weight:850;letter-spacing:2px;font-size:17px}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}.launch{border:1px solid #8f80ff66;background:linear-gradient(120deg,#8a78ff,#4bbee8);color:#080b18;font-weight:850;padding:10px 15px;border-radius:12px;box-shadow:0 0 22px #8a78ff33}.status{font-size:11px;color:#9fe8c7;border:1px solid #9fe8c733;background:#9fe8c711;padding:7px 10px;border-radius:20px}
-.layout{display:grid;grid-template-columns:155px 1fr;min-height:420px}.side{padding:18px 12px;border-right:1px solid var(--line)}.tab{width:100%;text-align:left;border:0;color:#aeb4c8;background:transparent;padding:12px;border-radius:11px;margin:3px 0;font-weight:650}.tab.active{color:white;background:linear-gradient(100deg,#8a78ff33,#55d8f211);box-shadow:inset 2px 0 #9d8dff}.content{padding:23px}.heading{font-size:21px;font-weight:800;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin-bottom:20px}.item{display:flex;align-items:center;justify-content:space-between;padding:15px 15px;margin:10px 0;border:1px solid var(--line);border-radius:14px;background:#ffffff07}.item strong{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.toggle{width:42px;height:24px;border:0;border-radius:20px;background:#34384a;padding:3px}.toggle:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#a4a9b9;transition:.2s}.toggle.on{background:#7565ed}.toggle.on:after{transform:translateX(18px);background:white}.range{width:150px;accent-color:#9b8aff}.key{background:#ffffff12;border:1px solid var(--line);padding:6px 10px;border-radius:8px;color:white;min-width:32px}.footer{display:flex;justify-content:space-between;padding:12px 23px;color:#737b91;border-top:1px solid var(--line);font-size:10px;letter-spacing:1px}
-@media(max-width:560px){#menu{min-height:460px}.layout{grid-template-columns:112px 1fr}.content{padding:16px 12px}.side{padding:12px 7px}.tab{font-size:12px;padding:10px 7px}.top{padding:16px}.status{font-size:9px}}
+:root{color-scheme:dark;--bg:#080a12;--panel:rgba(20,24,39,.88);--line:#ffffff18;--muted:#9299ad;--accent:#927dff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#302451 0%,#111426 45%,#080a12 82%);font:14px system-ui,sans-serif;color:#f7f7ff;display:grid;place-items:center;padding:14px}
+#menu{width:min(760px,100%);min-height:560px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#ffffff12,transparent 35%),var(--panel);backdrop-filter:blur(25px);box-shadow:0 25px 80px #0009,0 0 42px #8a78ff22;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#b49aff,#4bd5ef);display:grid;place-items:center;font-weight:950;color:#101323;font-size:20px;box-shadow:0 0 25px #8a78ff66}
+.name{font-weight:900;letter-spacing:2px;font-size:17px}.sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-top:3px}
+.launch{border:0;background:linear-gradient(120deg,#9a83ff,#4bbee8);color:#080b18;font-weight:900;padding:12px 14px;border-radius:12px}
+.layout{display:grid;grid-template-columns:142px 1fr;min-height:460px}.side{padding:15px 10px;border-right:1px solid var(--line)}.tab{width:100%;text-align:left;border:0;color:#aeb4c8;background:transparent;padding:12px 10px;border-radius:11px;margin:3px 0;font-weight:700}.tab.active{color:white;background:#8a78ff2c;box-shadow:inset 2px 0 #a99aff}
+.content{padding:22px}.heading{font-size:21px;font-weight:850;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin-bottom:18px;line-height:1.5}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:14px;background:#ffffff08}.item strong{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.toggle{width:44px;height:25px;border:0;border-radius:20px;background:#34384a;padding:3px;flex-shrink:0}.toggle:after{content:"";display:block;width:19px;height:19px;border-radius:50%;background:#a4a9b9;transition:.2s}.toggle.on{background:#7565ed}.toggle.on:after{transform:translateX(19px);background:white}
+input{min-width:0;background:#101321;border:1px solid var(--line);border-radius:10px;color:white;padding:11px;font:inherit;width:100%}
+.action{border:1px solid #9b8aff66;background:#8a78ff20;color:#eeeaff;border-radius:10px;padding:10px 12px;font-weight:750}
+.formrow{display:flex;gap:8px;margin:12px 0}.formrow .port{max-width:100px}.server{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;margin:9px 0;background:#ffffff08;border:1px solid var(--line);border-radius:12px}.server small{display:block;color:var(--muted);margin-top:3px;word-break:break-all}.danger{color:#ff9caa;border-color:#ff9caa55;background:#ff9caa12}
+.note{padding:12px;border:1px solid #8f80ff44;background:#8a78ff12;border-radius:12px;color:#cfc7ff;font-size:12px;line-height:1.5;margin-top:14px}
+.footer{display:flex;justify-content:space-between;padding:12px 20px;color:#737b91;border-top:1px solid var(--line);font-size:10px;letter-spacing:1px}
+@media(max-width:540px){.layout{grid-template-columns:105px 1fr}.content{padding:14px 10px}.side{padding:10px 6px}.tab{font-size:11px;padding:10px 6px}.top{padding:13px}.name{font-size:14px}.sub{font-size:8px}.launch{font-size:10px;padding:10px}}
 </style>
 </head>
 <body>
-<div id="scene" class="aurora"></div>
 <section id="menu">
-<header class="top"><div class="brand"><div class="logo">A</div><div><div class="name">ASTRA CLIENT</div><div class="sub">PULSE VISUAL · BEDROCK LAUNCHER</div></div></div><button class="launch" onclick="launchMinecraft()">▶ LAUNCH MINECRAFT</button></header>
+<header class="top"><div class="brand"><div class="logo">A</div><div><div class="name">ASTRA CLIENT</div><div class="sub">PULSE VISUAL · BEDROCK LAUNCHER</div></div></div><button class="launch" onclick="launchMinecraft()">▶ OPEN MINECRAFT</button></header>
 <div class="layout"><nav class="side">
-<button class="tab active" data-page="Combat">⚔ Combat</button>
+<button class="tab active" data-page="Home">⌂ Home</button>
+<button class="tab" data-page="Servers">◎ Servers</button>
+<button class="tab" data-page="Combat">⚔ Combat</button>
 <button class="tab" data-page="Movement">✦ Movement</button>
 <button class="tab" data-page="Render">◈ Render</button>
 <button class="tab" data-page="Visuals">✧ Visuals</button>
 <button class="tab" data-page="Binds">⌘ Binds</button>
-</nav><main class="content"><h1 class="heading" id="heading">Combat</h1><div class="hint" id="hint">Combat interface settings</div><div id="items"></div></main></div>
-<footer class="footer"><span>ASTRA // BUILD 0.2</span><span>PRESS J TO HIDE / SHOW</span></footer>
+</nav><main class="content"><h1 class="heading" id="heading">Home</h1><div class="hint" id="hint">Your ASTRA launcher</div><div id="items"></div></main></div>
+<footer class="footer"><span>ASTRA // BUILD 0.3</span><span>LAUNCHER MODE</span></footer>
 </section>
 <script>
 const pages={
-Combat:[["KillAura","Demo toggle · does not attack in Minecraft","toggle"],["Range","Visual range preview","range"]],
-Movement:[["Fly","Interface demo only","toggle"],["Speed","Interface demo only","toggle"]],
-Render:[["ESP","ESP setting preview · not rendered in Minecraft","toggle"],["ESP Range","Visual distance preview","range"],["X-Ray","Interface demo only","toggle"],["FullBright","Interface demo only","toggle"]],
+Home:[],
+Servers:[],
+Combat:[["Combat menu preview","These controls currently change launcher preferences only.","toggle"]],
+Movement:[["Movement menu preview","These controls currently change launcher preferences only.","toggle"]],
+Render:[["Render menu preview","ESP and other render features are not connected to Minecraft.","toggle"]],
 Visuals:[],
-Binds:[["Menu","Open / close menu","J"],["KillAura","Demo action key","R"],["Fly","Demo action key","F"],["Speed","Demo action key","V"],["X-Ray","Demo action key","X"],["FullBright","Demo action key","B"]]
+Binds:[["Menu key","Launcher keyboard shortcut preview","J"]]
 };
-const states={};let page="Combat";
-function launchMinecraft(){if(window.Android&&Android.launchMinecraft){Android.launchMinecraft()}else{alert("Minecraft launcher bridge is unavailable in this build.")}}
-function render(){document.getElementById("heading").textContent=page;document.getElementById("hint").textContent=page==="Visuals"?"Animated launcher backgrounds":page==="Binds"?"Keyboard shortcuts · tap a key to rebind":"Interface settings · visual prototype";const root=document.getElementById("items");root.innerHTML="";
-if(page==="Visuals"){const modes=[["aurora","🌌 Aurora"],["rain","🌧 Rain"],["sunny","☀ Sunny"],["sunset","🌇 Sunset"],["snow","❄ Snow"],["night","🌙 Starry night"],["galaxy","✨ Galaxy"],["storm","⛈ Storm"],["sakura","🌸 Sakura"],["ocean","🌊 Ocean"]];const intro=document.createElement("div");intro.className="item";intro.innerHTML="<div><strong>Ambient worlds</strong><small>Animated backgrounds for the ASTRA launcher</small></div>";root.appendChild(intro);modes.forEach(([id,label])=>{const b=document.createElement("button");b.className="key";b.style.cssText="margin:5px;padding:12px 14px;border-radius:12px;min-width:110px;background:linear-gradient(135deg,#ffffff12,#8a78ff18)";b.textContent=label;b.onclick=()=>{document.getElementById("scene").className=id;states.visual=id;render()};if((states.visual||"aurora")===id)b.style.borderColor="#a99aff";root.appendChild(b)});const note=document.createElement("div");note.className="hint";note.style.marginTop="18px";note.textContent="Choose a scene to preview its animated atmosphere.";root.appendChild(note);return}
-pages[page].forEach(([name,desc,type])=>{const el=document.createElement("div");el.className="item";const left=document.createElement("div");left.innerHTML="<strong>"+name+"</strong><small>"+desc+"</small>";el.appendChild(left);
-if(type==="toggle"){const b=document.createElement("button");b.className="toggle"+(states[name]?" on":"");b.onclick=()=>{states[name]=!states[name];render()};el.appendChild(b)}
-else if(type==="range"){const r=document.createElement("input");r.type="range";r.min=1;r.max=10;r.value=states.Range||5;r.className="range";r.oninput=()=>{states.Range=r.value};const label=document.createElement("span");label.textContent=(states.Range||5)+" blocks";r.oninput=()=>{states.Range=r.value;label.textContent=r.value+" blocks"};el.append(r,label)}
-else{const b=document.createElement("button");b.className="key";b.textContent=states[name]||type;b.onclick=()=>{b.textContent="…";const handler=e=>{states[name]=e.key.toUpperCase();window.removeEventListener("keydown",handler);render()};window.addEventListener("keydown",handler,{once:true})};el.appendChild(b)}root.appendChild(el)})}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{page=b.dataset.page;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});render();
-window.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="j"&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="INPUT")document.getElementById("menu").classList.toggle("hidden")});
+const states={};let page="Home";
+function launchMinecraft(){if(window.Android&&Android.launchMinecraft){Android.launchMinecraft()}else{alert("Minecraft launcher bridge is unavailable. Please install the official Minecraft app.")}}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function render(){
+document.getElementById("heading").textContent=page;
+const hints={Home:"Launch the official game or manage your saved server addresses.",Servers:"Save Bedrock server addresses here. Open Minecraft to join them manually.",Combat:"Launcher-side interface preview. No in-game combat functions are active.",Movement:"Launcher-side interface preview. No in-game movement functions are active.",Render:"Launcher-side interface preview. No in-game rendering functions are active.",Visuals:"Choose the appearance of the ASTRA launcher.",Binds:"Keyboard shortcuts for the launcher interface."};
+document.getElementById("hint").textContent=hints[page]||"ASTRA settings";
+const root=document.getElementById("items");root.replaceChildren();
+if(page==="Home"){
+const a=el("div","item");const l=el("div");l.append(el("strong",null,"Minecraft Bedrock"),el("small",null,"Open the official game installed on this device."));a.append(l,el("button","action","OPEN GAME"));a.querySelector("button").onclick=launchMinecraft;root.append(a);
+const b=el("div","item");const bl=el("div");bl.append(el("strong",null,"Saved servers"),el("small",null,"Your server addresses are stored in ASTRA."));b.append(bl,el("button","action","VIEW"));b.querySelector("button").onclick=()=>setPage("Servers");root.append(b);
+const n=el("div","note","Important: ASTRA currently works as a launcher. Its menu is visible inside this app, not over the Minecraft game. The server list stores addresses; it does not connect to servers by itself.");root.append(n);return;
+}
+if(page==="Servers"){
+const host=el("input");host.placeholder="Server address (e.g. play.example.net)";host.id="serverHost";host.autocapitalize="none";
+const port=el("input","port");port.placeholder="Port";port.value="19132";port.id="serverPort";port.type="number";
+const row=el("div","formrow");row.append(host,port);root.append(row);
+const add=el("button","action","＋ SAVE SERVER");add.style.width="100%";root.append(add);
+const list=el("div");list.id="serverList";root.append(list);
+add.onclick=()=>{const address=host.value.trim();const p=Number(port.value);if(!address||!Number.isInteger(p)||p<1||p>65535){alert("Enter a server address and a valid port (1–65535).");return;}const servers=loadServers();if(!servers.some(s=>s.address===address&&s.port===p)){servers.push({address,port:p});localStorage.setItem("astraServers",JSON.stringify(servers));}host.value="";port.value="19132";renderServerList(list);};
+renderServerList(list);const note=el("div","note","To join: save the address here, open Minecraft, then use Play → Servers → Add Server and enter the same address and port. ASTRA cannot inject this list into Minecraft.");root.append(note);return;
+}
+if(page==="Visuals"){
+const modes=[["aurora","Aurora"],["galaxy","Galaxy"],["night","Starry night"],["ocean","Ocean"],["sunset","Sunset"],["snow","Snow"]];
+modes.forEach(([id,label])=>{const b=el("button","action",label);b.style.margin="4px";b.onclick=()=>{document.body.style.background=id==="galaxy"?"radial-gradient(ellipse,#56318a,#080a12)":id==="ocean"?"linear-gradient(160deg,#07516a,#080a12)":id==="sunset"?"linear-gradient(160deg,#a64f6b,#17172c)":id==="snow"?"linear-gradient(160deg,#233a55,#080a12)":id==="night"?"linear-gradient(#101936,#080a12)":"radial-gradient(ellipse at 50% 0%,#302451,#080a12 80%)";};root.append(b)});return;
+}
+(pages[page]||[]).forEach(([name,desc,type])=>{const box=el("div","item"),left=el("div");left.append(el("strong",null,name),el("small",null,desc));box.append(left);if(type==="toggle"){const t=el("button","toggle"+(states[name]?" on":""));t.onclick=()=>{states[name]=!states[name];t.classList.toggle("on",states[name]);};box.append(t)}else{const k=el("button","action",states[name]||type);k.onclick=()=>{k.textContent="Press a key…";const h=e=>{states[name]=e.key.toUpperCase();k.textContent=states[name];window.removeEventListener("keydown",h)};window.addEventListener("keydown",h,{once:true})};box.append(k)}root.append(box)});
+}
+function loadServers(){try{return JSON.parse(localStorage.getItem("astraServers")||"[]")}catch(e){return []}}
+function renderServerList(list){list.replaceChildren();const servers=loadServers();if(!servers.length){list.append(el("div","note","No saved servers yet. Add an address and port above."));return;}servers.forEach((s,i)=>{const item=el("div","server"),info=el("div");info.append(el("strong",null,s.address),el("small",null,"Bedrock port: "+s.port));const del=el("button","action danger","DELETE");del.onclick=()=>{const next=loadServers();next.splice(i,1);localStorage.setItem("astraServers",JSON.stringify(next));renderServerList(list)};item.append(info,del);list.append(item)})}
+function setPage(p){page=p;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setPage(b.dataset.page));render();
 </script>
 </body></html>
